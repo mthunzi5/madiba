@@ -4,12 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Madiba House - Student Residence</title>
+    <meta name="description" content="Madiba House - NSFAS Accredited Student Residence in Durban Central. Modern accommodation with 24/7 security, study facilities, and more.">
+    <meta name="keywords" content="student accommodation, Durban Central, NSFAS, residence, Madiba House">
+    <meta name="author" content="Global Future - Web Development">
+    <meta name="developer" content="Global Future - Professional Web Development & Digital Solutions">
+    <link rel="icon" type="image/jpeg" href="assets/20251016_124724.jpg">
     <link rel="stylesheet" href="style.css">
     <script defer src="script.js"></script>
 </head>
 <body>
     <nav class="navbar">
-        <div class="logo">Madiba House</div>
+        <div class="logo">
+            <img src="assets/20251016_124724.jpg" alt="Madiba House Logo" class="logo-img">
+            Madiba House
+        </div>
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#gallery">Gallery</a></li>
@@ -19,7 +27,7 @@
         </ul>
     </nav>
     <header id="home" class="hero">
-        <h1>Welcome to Madiba House</h1>
+        <h1>Welcome to Keeron/Madiba House Student Accommodation</h1>
         <p class="zulu-greeting">Sawubona Mfundi</p>
         <p class="subtitle">NSFAS Accredited Private Accommodation in Durban Central</p>
         <p class="convince">Experience comfort, community, and convenience at Madiba House. Our residence is designed for students who want to thrive academically and socially, with modern amenities, a safe environment, and a vibrant community. Join us and be part of the Madiba House family!</p>
@@ -87,31 +95,87 @@
 
     <section id="gallery" class="gallery-section">
         <h2>Gallery</h2>
-        <div class="gallery-grid">
-            <img src="assets/room1.jpg" alt="Room 1" class="gallery-img">
-            <img src="assets/room2.jpg" alt="Room 2" class="gallery-img">
-            <img src="assets/common.jpg" alt="Common Area" class="gallery-img">
-            <img src="assets/building.jpg" alt="Building Exterior" class="gallery-img">
+        <div class="slideshow-container">
+            <div class="slide active">
+                <img src="assets/1.jpg" alt="Madiba House - View 1" class="slide-img" onclick="openModal(this)">
+            </div>
+            <div class="slide">
+                <img src="assets/2.jpg" alt="Madiba House - View 2" class="slide-img" onclick="openModal(this)">
+            </div>
+            <div class="slide">
+                <img src="assets/3.jpg" alt="Madiba House - View 3" class="slide-img" onclick="openModal(this)">
+            </div>
+            <div class="slide">
+                <img src="assets/4.jpg" alt="Madiba House - View 4" class="slide-img" onclick="openModal(this)">
+            </div>
+            <div class="slide">
+                <img src="assets/5.jpg" alt="Madiba House - View 5" class="slide-img" onclick="openModal(this)">
+            </div>
+            <div class="slide">
+                <img src="assets/6.jpg" alt="Madiba House - View 6" class="slide-img" onclick="openModal(this)">
+            </div>
+            <div class="slide">
+                <img src="assets/7.jpg" alt="Madiba House - View 7" class="slide-img" onclick="openModal(this)">
+            </div>
+            <div class="slide">
+                <img src="assets/8.jpg" alt="Madiba House - View 8" class="slide-img" onclick="openModal(this)">
+            </div>
+            <div class="slide">
+                <img src="assets/9.jpg" alt="Madiba House - View 9" class="slide-img" onclick="openModal(this)">
+            </div>
+            <div class="slide">
+                <img src="assets/10.jpg" alt="Madiba House - View 10" class="slide-img" onclick="openModal(this)">
+            </div>
+            
+            <!-- Navigation arrows -->
+            <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="next" onclick="changeSlide(1)">&#10095;</button>
+            
+            <!-- Dots/indicators -->
+            <div class="dots-container">
+                <span class="dot active" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+                <span class="dot" onclick="currentSlide(4)"></span>
+                <span class="dot" onclick="currentSlide(5)"></span>
+                <span class="dot" onclick="currentSlide(6)"></span>
+                <span class="dot" onclick="currentSlide(7)"></span>
+                <span class="dot" onclick="currentSlide(8)"></span>
+                <span class="dot" onclick="currentSlide(9)"></span>
+                <span class="dot" onclick="currentSlide(10)"></span>
+            </div>
         </div>
-        <p class="gallery-note">*Images are for illustration. Actual rooms may vary.</p>
+        <p class="gallery-note">Click on images to view in full size • Use arrows or dots to navigate</p>
     </section>
+
+    <!-- Image Modal for full-size view -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImg">
+        <div class="modal-caption"></div>
+    </div>
     <section id="staff" class="staff-section">
         <h2>Meet Our Staff</h2>
         <div class="staff-list">
             <div class="staff-member">
-                <img src="assets/staff1.jpg" alt="Manager" class="staff-img">
-                <h3>Keeron Govender</h3>
-                <p>Residence Manager</p>
+                <div class="staff-icon-container">
+                    <div class="staff-icon manager-icon">
+                        <i class="icon">👔</i>
+                    </div>
+                </div>
+                <h3>Alvin Nadaioo</h3>
+                <p class="staff-title">Residence Manager</p>
+                <p class="staff-description">Ensuring smooth operations and excellent student experience at Madiba House</p>
             </div>
             <div class="staff-member">
-                <img src="assets/staff2.jpg" alt="Admin" class="staff-img">
-                <h3>Thandi Mkhize</h3>
-                <p>Administrator</p>
-            </div>
-            <div class="staff-member">
-                <img src="assets/staff3.jpg" alt="Security" class="staff-img">
-                <h3>Sipho Dlamini</h3>
-                <p>Security Supervisor</p>
+                <div class="staff-icon-container">
+                    <div class="staff-icon admin-icon">
+                        <i class="icon">📋</i>
+                    </div>
+                </div>
+                <h3>Sthembile Ndlela</h3>
+                <p class="staff-title">Administrator</p>
+                <p class="staff-description">Managing student applications,  and day-to-day administrative tasks</p>
             </div>
         </div>
     </section>
@@ -145,21 +209,36 @@
     </section>
     <section id="contact" class="contact-section">
         <h2>Contact Us</h2>
-        <form class="contact-form">
-            <input type="text" name="name" placeholder="Your Name" required>
-            <input type="email" name="email" placeholder="Your Email" required>
-            <textarea name="message" placeholder="Your Message" required></textarea>
-            <button type="submit">Send Message</button>
-        </form>
-        <div class="contact-details">
-            <p><strong>Email:</strong> info@madibahouse.co.za</p>
-            <p><strong>Phone:</strong> +27 31 123 4567</p>
+        <div class="contact-info">
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <h3>Email</h3>
+                <p><a href="mailto:adminclerk@kyft.co.za">adminclerk@kyft.co.za</a></p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📱</div>
+                <h3>Phone</h3>
+                <p><a href="tel:+27825757233">+27 825 757 233</a></p>
+                <p><a href="tel:+27721573363">+27 721 573 363</a></p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h3>Address</h3>
+                <p>79 Maud Mfusi Street<br>Durban Central<br>South Africa</p>
+            </div>
         </div>
     </section>
     <footer class="footer">
         <div class="footer-content">
-            <p>&copy; 2025 Madiba House (Keeron Properties). All rights reserved.</p>
-            <p>Designed for students, by students.</p>
+            <div class="footer-main">
+                <img src="assets/20251016_124724.jpg" alt="Madiba House" class="footer-logo">
+                <p>&copy; 2025 Madiba House (Keeron Properties). All rights reserved.</p>
+                <p>Your home away from home in Durban Central.</p>
+            </div>
+            <div class="footer-developer">
+                <img src="assets/global2.png" alt="Global Future" class="developer-logo">
+                <p>Developed by Global Future</p>
+            </div>
         </div>
     </footer>
 </body>
